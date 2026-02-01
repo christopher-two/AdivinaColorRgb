@@ -6,7 +6,7 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import colors.composeapp.generated.resources.Designer
 import colors.composeapp.generated.resources.Res
-import org.colors.colors.ColorGameScreen
+import org.colors.feature.colors.ColorsRoot
 import org.jetbrains.compose.resources.painterResource
 
 fun main() = application {
@@ -18,7 +18,6 @@ fun main() = application {
             placement = WindowPlacement.Maximized,
         )
     ) {
-        ColorGameScreen()
+         App()
     }
 }
-

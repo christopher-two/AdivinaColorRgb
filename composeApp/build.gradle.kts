@@ -1,25 +1,36 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import kotlin.math.sign
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
 }
 
 kotlin {
+    androidLibrary {
+        namespace = "org.colors"
+        compileSdk = 36
+        minSdk = 24
+    }
+
+    wasmJs {
+        browser()
+        binaries.executable()
+    }
+
     jvm("desktop")
 
     sourceSets {
         val desktopMain by getting
 
         commonMain.dependencies {
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            implementation(libs.runtime)
+            implementation(libs.foundation)
+            implementation(libs.material3)
+            implementation(libs.ui)
+            implementation(libs.components.resources)
+            implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
             implementation(libs.qr.kit)
@@ -49,7 +60,7 @@ compose.desktop {
             """.trimIndent()
                 vendor = "Override"
                 copyright = """
-                    Copyright © 2025 OVERRIDE https://override.com.mx/  
+                    Copyright © 2026 OVERRIDE https://override.com.mx/  
                     Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
                     associated documentation files (the "Software"), to deal in the Software without restriction,
                     including without limitation the rights to use, copy, modify, merge, publish, distribute,
@@ -66,6 +77,34 @@ compose.desktop {
                     CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 """.trimIndent()
                 menuGroup = "Override"
+            }
+            linux {
+                packageName = "AdivinaElColor"
+                packageVersion = "0.0.1"
+                description = """
+                Es una app diseñada para el aprendizaje 
+                y uso de RGB, por adivinar el color objetivo.
+                """.trimIndent()
+                vendor = "Override"
+                copyright = """
+                    Copyright © 2026 OVERRIDE https://override.com.mx/  
+                    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+                    associated documentation files (the "Software"), to deal in the Software without restriction,
+                    including without limitation the rights to use, copy, modify, merge, publish, distribute,
+                    sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+                    furnished to do so, subject to the following conditions:
+
+                    The above copyright notice and this permission notice shall be included in all copies or substantial
+                    portions of the Software.
+
+                    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+                    NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+                    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+                    OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+                    CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+                """.trimIndent()
+                menuGroup = "Override"
+                this.appCategory = "Application"
             }
         }
     }
