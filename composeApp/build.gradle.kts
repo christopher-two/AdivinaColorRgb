@@ -9,9 +9,18 @@ plugins {
 
 kotlin {
     androidLibrary {
-        namespace = "org.colors"
-        compileSdk = 36
+        namespace = "org.christopher.colors.composeapp"
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         minSdk = 24
+    }
+
+    js {
+        browser()
+        binaries.executable()
     }
 
     wasmJs {
@@ -33,7 +42,7 @@ kotlin {
             implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
-            implementation(libs.qr.kit)
+            implementation(libs.qrose)
         }
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
@@ -45,19 +54,19 @@ kotlin {
 
 compose.desktop {
     application {
-        mainClass = "org.colors.MainKt"
+        mainClass = "org.christopher.colors.MainKt"
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "org.color"
+            packageName = "AdivinaElColor"
             packageVersion = "1.0.0"
             windows {
                 packageName = "AdivinaElColor"
-                packageVersion = "0.0.1"
+                packageVersion = "1.0.0"
                 description = """
                 Es una app diseñada para el aprendizaje 
                 y uso de RGB, por adivinar el color objetivo.
-            """.trimIndent()
+            """.trimIndent().replace("\n", " ").replace("\"", "'")
                 vendor = "Override"
                 copyright = """
                     Copyright © 2026 OVERRIDE https://override.com.mx/  
@@ -75,16 +84,16 @@ compose.desktop {
                     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
                     OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
                     CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-                """.trimIndent()
+                """.trimIndent().replace("\n", " ").replace("\"", "'")
                 menuGroup = "Override"
             }
             linux {
                 packageName = "AdivinaElColor"
-                packageVersion = "0.0.1"
+                packageVersion = "1.0.0"
                 description = """
                 Es una app diseñada para el aprendizaje 
                 y uso de RGB, por adivinar el color objetivo.
-                """.trimIndent()
+                """.trimIndent().replace("\n", " ").replace("\"", "'")
                 vendor = "Override"
                 copyright = """
                     Copyright © 2026 OVERRIDE https://override.com.mx/  
@@ -102,10 +111,38 @@ compose.desktop {
                     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
                     OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
                     CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-                """.trimIndent()
+                """.trimIndent().replace("\n", " ").replace("\"", "'")
                 menuGroup = "Override"
                 this.appCategory = "Application"
             }
         }
+    }
+}
+
+val skikoRuntimeAll by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+
+dependencies.add(skikoRuntimeAll.name, "org.jetbrains.skiko:skiko-awt-runtime-all:0.156.1")
+
+tasks.register<Jar>("packageUniversalUberJar") {
+    group = "compose desktop"
+    description = "Genera un JAR ejecutable universal con los runtimes nativos de Skiko para Windows, macOS y Linux"
+    dependsOn("packageUberJarForCurrentOS")
+    archiveBaseName.set("AdivinaColorRGB")
+    archiveVersion.set("1.0.0")
+    archiveClassifier.set("desktop")
+    destinationDirectory.set(layout.buildDirectory.dir("compose/jars"))
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes["Main-Class"] = "org.christopher.colors.MainKt"
+    }
+    val currentOsJar = tasks.named("packageUberJarForCurrentOS").map { it.outputs.files.singleFile }
+    from(provider { zipTree(currentOsJar.get()) }) {
+        exclude("META-INF/MANIFEST.MF")
+    }
+    from(provider { zipTree(skikoRuntimeAll.singleFile) }) {
+        exclude("META-INF/MANIFEST.MF")
     }
 }

@@ -4,17 +4,19 @@ plugins {
 }
 
 android {
-    namespace = "org.colors"
+    namespace = "org.christopher.colors"
     compileSdk {
-        version = release(36)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
-        applicationId = "org.colors"
+        applicationId = "org.christopher.colors"
         minSdk = 33
         targetSdk = 36
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
