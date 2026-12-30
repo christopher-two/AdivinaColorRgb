@@ -1,0 +1,27 @@
+name: 💡 Propuesta
+description: Sugiere una mejora o corrección para el proyecto.
+title: "docs: "
+labels:
+  - documentation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        El desarrollo del proyecto está concluido y la versión 1.0.0 es la última que se publicará. Las nuevas funcionalidades no serán aceptadas, aunque sí se valoran correcciones de documentación y mejoras menores.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Descripción de la propuesta
+      description: Explica qué mejorarías o corregirías.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivación
+      description: ¿Por qué sería útil? ¿Qué problema resuelve?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Opcional.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Reportar vulnerabilidad de seguridad
+    url: https://github.com/christopher-two/AdivinaColorRgb/security/advisories/new
+    about: No publiques vulnerabilidades en issues públicos. Usa el reporte privado.
+  - name: 📖 Documentación y guía de uso
+    url: https://github.com/christopher-two/AdivinaColorRgb/blob/master/docs/USAGE.md
+    about: Consulta las instrucciones de compilación y ejecución antes de abrir un issue.

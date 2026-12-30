@@ -1,0 +1,58 @@
+name: 🐞 Reporte de error
+description: Informa de un comportamiento incorrecto en Adivina Color RGB.
+title: "fix: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar un error. Recuerda que el proyecto está en su versión final y las correcciones se aplican a criterio del mantenedor.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Plataforma
+      options:
+        - Android
+        - Desktop JVM (Windows)
+        - Desktop JVM (macOS)
+        - Desktop JVM (Linux)
+        - Web (WasmJS)
+        - Web (fallback JS)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: Versión de la app (por ejemplo, 1.0.0)
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del problema
+      description: Explica qué ocurre y qué esperabas que ocurriera.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Abrir la app
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia adicional
+      description: Capturas de pantalla, logs o videos (opcional).
+  - type: input
+    id: environment
+    attributes:
+      label: Entorno
+      description: Sistema operativo, versión de Java, navegador o dispositivo Android.
