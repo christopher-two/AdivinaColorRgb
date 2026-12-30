@@ -12,7 +12,7 @@
 [![Release](https://img.shields.io/github/v/release/christopher-two/AdivinaColorRgb?label=release&color=blueviolet)](https://github.com/christopher-two/AdivinaColorRgb/releases/latest)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[🌐 Jugar en web](https://christopher-two.github.io/AdivinaColorRgb/) · [📦 Descargar v1.0.0](https://github.com/christopher-two/AdivinaColorRgb/releases/latest) · [📖 Documentación](docs/USAGE.md)
+[📦 Descargar v1.0.0](https://github.com/christopher-two/AdivinaColorRgb/releases/latest) · [📖 Documentación](docs/USAGE.md)
 
 </div>
 
@@ -50,7 +50,7 @@
 | --- | :---: | --- | --- |
 | **Android** | ✅ | Compose Multiplatform + Android SDK | APK firmado |
 | **Desktop JVM** | ✅ | Compose Multiplatform Desktop | JAR ejecutable + empaquetado Linux |
-| **Web** | ✅ | Kotlin/WasmJS + fallback Kotlin/JS | Demo online + ZIP estático |
+| **Web** | ✅ | Kotlin/WasmJS + fallback Kotlin/JS | ZIP estático |
 | **iOS** | ❌ | No incluido | — |
 
 ## 📥 Descargas — Release v1.0.0
