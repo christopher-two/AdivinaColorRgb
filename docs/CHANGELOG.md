@@ -14,7 +14,7 @@ El formato está inspirado en [Keep a Changelog](https://keepachangelog.com/es-E
 - Source set `webMain` compartido con entry point e `index.html` para web.
 - Release de GitHub con APK firmado, JAR ejecutable JVM universal, paquete Linux, build web y checksums.
 - Tarea de Gradle `packageUniversalUberJar` para generar un JAR con runtimes nativos de Skiko para Windows, macOS y Linux.
-- Demo web publicada con GitHub Pages.
+- Build web estático (WasmJS + fallback JS) empaquetado como ZIP de release.
 - Documentación de repositorio: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`.
 - Plantillas de issues y Pull Requests, `.editorconfig`, `.gitattributes` y workflow de CI.
 - Lockfiles de dependencias web en `kotlin-js-store/`.
